@@ -1,0 +1,8 @@
+{
+  "name": "DEXORA STUDIO",
+  "description": "DEXORA STUDIO is a creative digital agency crafting expressive websites, 3D web experiences, branding, UI/UX, e-commerce, SEO, and AI automation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

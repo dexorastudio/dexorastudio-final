@@ -70,8 +70,8 @@ export interface ProcessStage {
 export const AGENCY_CONFIG = {
   name: 'DEXORA STUDIO',
   shortName: 'DEXORA',
-  domain: 'dexorastudio.xyz',
-  url: 'https://dexorastudio.xyz',
+  domain: 'www.dexorastudio.xyz',
+  url: 'https://www.dexorastudio.xyz',
   businessType: 'Creative Digital Agency',
   location: 'Pakistan · Serving International Brands',
   logoPath: '/assets/dexora-logo.svg',

@@ -49,7 +49,7 @@ export default defineConfig(() => {
           const projectsTitle = 'Projects — DEXORA STUDIO Web, 3D &amp; E-commerce Work';
           const projectsDescription =
             'Explore DEXORA STUDIO projects across custom web design, 3D websites, UI/UX, branding, and e-commerce storefronts built for ambitious brands.';
-          const projectsUrl = 'https://dexorastudio.xyz/projects';
+          const projectsUrl = 'https://www.dexorastudio.xyz/projects';
           const projectsJsonLd = JSON.stringify({
             '@context': 'https://schema.org',
             '@graph': [
@@ -60,8 +60,8 @@ export default defineConfig(() => {
                 name: 'Projects — DEXORA STUDIO',
                 description: projectsDescription,
                 inLanguage: 'en',
-                isPartOf: { '@id': 'https://dexorastudio.xyz/#website' },
-                about: { '@id': 'https://dexorastudio.xyz/#organization' },
+                isPartOf: { '@id': 'https://www.dexorastudio.xyz/#website' },
+                about: { '@id': 'https://www.dexorastudio.xyz/#organization' },
                 mainEntity: {
                   '@type': 'ItemList',
                   itemListElement: [
@@ -85,7 +85,7 @@ export default defineConfig(() => {
                     '@type': 'ListItem',
                     position: 1,
                     name: 'Home',
-                    item: 'https://dexorastudio.xyz/',
+                    item: 'https://www.dexorastudio.xyz/',
                   },
                   {
                     '@type': 'ListItem',
@@ -161,7 +161,7 @@ export default defineConfig(() => {
           const aboutTitle = 'About — DEXORA STUDIO &amp; Founder Ayan Khan';
           const aboutDescription =
             'Meet Ayan Khan, founder of DEXORA STUDIO, a creative digital agency crafting websites, 3D web experiences, UI/UX, branding, e-commerce, and AI automation.';
-          const aboutUrl = 'https://dexorastudio.xyz/about';
+          const aboutUrl = 'https://www.dexorastudio.xyz/about';
           const aboutJsonLd = JSON.stringify({
             '@context': 'https://schema.org',
             '@graph': [
@@ -172,18 +172,18 @@ export default defineConfig(() => {
                 name: 'About — DEXORA STUDIO & Founder Ayan Khan',
                 description: aboutDescription,
                 inLanguage: 'en',
-                isPartOf: { '@id': 'https://dexorastudio.xyz/#website' },
-                about: { '@id': 'https://dexorastudio.xyz/#organization' },
-                mainEntity: { '@id': 'https://dexorastudio.xyz/#founder' },
+                isPartOf: { '@id': 'https://www.dexorastudio.xyz/#website' },
+                about: { '@id': 'https://www.dexorastudio.xyz/#organization' },
+                mainEntity: { '@id': 'https://www.dexorastudio.xyz/#founder' },
               },
               {
                 '@type': 'Organization',
-                '@id': 'https://dexorastudio.xyz/#organization',
+                '@id': 'https://www.dexorastudio.xyz/#organization',
                 name: 'DEXORA STUDIO',
-                url: 'https://dexorastudio.xyz',
+                url: 'https://www.dexorastudio.xyz',
                 logo: {
                   '@type': 'ImageObject',
-                  url: 'https://dexorastudio.xyz/android-chrome-512x512.png',
+                  url: 'https://www.dexorastudio.xyz/android-chrome-512x512.png',
                   width: 512,
                   height: 512,
                 },
@@ -194,17 +194,17 @@ export default defineConfig(() => {
                   addressCountry: 'PK',
                 },
                 founder: {
-                  '@id': 'https://dexorastudio.xyz/#founder',
+                  '@id': 'https://www.dexorastudio.xyz/#founder',
                 },
                 sameAs: ['https://www.instagram.com/studiodexora/'],
               },
               {
                 '@type': 'Person',
-                '@id': 'https://dexorastudio.xyz/#founder',
+                '@id': 'https://www.dexorastudio.xyz/#founder',
                 name: 'Ayan Khan',
                 jobTitle: 'Founder',
                 url: aboutUrl,
-                worksFor: { '@id': 'https://dexorastudio.xyz/#organization' },
+                worksFor: { '@id': 'https://www.dexorastudio.xyz/#organization' },
                 sameAs: [
                   'https://www.instagram.com/xo.ayno/',
                   'https://www.linkedin.com/in/ayan-khan-374ab6451/',
@@ -217,7 +217,7 @@ export default defineConfig(() => {
                     '@type': 'ListItem',
                     position: 1,
                     name: 'Home',
-                    item: 'https://dexorastudio.xyz/',
+                    item: 'https://www.dexorastudio.xyz/',
                   },
                   {
                     '@type': 'ListItem',

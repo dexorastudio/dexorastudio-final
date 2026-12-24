@@ -181,21 +181,21 @@ export function App() {
         description:
           'DEXORA STUDIO builds custom websites, 3D web experiences, UI/UX, branding, e-commerce, social marketing, UGC ads, SEO, motion graphics, and AI automation.',
         robots: 'index, follow',
-        canonical: 'https://dexorastudio.xyz/',
+        canonical: 'https://www.dexorastudio.xyz/',
       },
       projects: {
         title: 'Projects — DEXORA STUDIO Web, 3D & E-commerce Work',
         description:
           'Explore DEXORA STUDIO projects across custom web design, 3D websites, UI/UX, branding, and e-commerce storefronts built for ambitious brands.',
         robots: 'index, follow',
-        canonical: 'https://dexorastudio.xyz/projects',
+        canonical: 'https://www.dexorastudio.xyz/projects',
       },
       about: {
         title: 'About — DEXORA STUDIO & Founder Ayan Khan',
         description:
           'Meet Ayan Khan, founder of DEXORA STUDIO, a creative digital agency crafting websites, 3D web experiences, UI/UX, branding, e-commerce, and AI automation.',
         robots: 'index, follow',
-        canonical: 'https://dexorastudio.xyz/about',
+        canonical: 'https://www.dexorastudio.xyz/about',
       },
       admin: {
         title: 'Admin Dashboard | DEXORA STUDIO',

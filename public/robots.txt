@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /api/
 
-Sitemap: https://dexorastudio.xyz/sitemap.xml
+Sitemap: https://www.dexorastudio.xyz/sitemap.xml

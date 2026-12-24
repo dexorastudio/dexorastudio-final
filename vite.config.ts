@@ -183,7 +183,7 @@ export default defineConfig(() => {
                 url: 'https://www.dexorastudio.xyz',
                 logo: {
                   '@type': 'ImageObject',
-                  url: 'https://www.dexorastudio.xyz/android-chrome-512x512.png',
+                  url: 'https://www.dexorastudio.xyz/organization-logo-512x512.png',
                   width: 512,
                   height: 512,
                 },

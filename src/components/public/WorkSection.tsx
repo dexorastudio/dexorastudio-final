@@ -117,7 +117,7 @@ export function WorkSection({
               >
                 <img
                   src={project.image}
-                  alt={`${project.name} website preview`}
+                  alt={`${project.name} — ${project.kicker} ${project.category.toLowerCase()} preview designed by DEXORA STUDIO`}
                   width={1152}
                   height={792}
                   loading={idx === 0 ? 'eager' : 'lazy'}

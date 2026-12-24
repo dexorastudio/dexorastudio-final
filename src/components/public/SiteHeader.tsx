@@ -85,7 +85,7 @@ export function SiteHeader({
           <span className="brand__mark">
             <img
               src={PUBLIC_ASSETS.markWhite}
-              alt="Dexora Studio"
+              alt="DEXORA STUDIO logo"
               className="brand__img brand__img--light"
               width={640}
               height={564}

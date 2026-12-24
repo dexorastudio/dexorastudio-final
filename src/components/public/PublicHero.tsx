@@ -97,7 +97,7 @@ export function PublicHero({ onScrollDown }: PublicHeroProps) {
           <div className="vector-frame">
             <img
               src={PUBLIC_ASSETS.markWhite}
-              alt="Dexora Studio vector mark"
+              alt="DEXORA STUDIO interlocking DS monogram symbol"
               className="vector-mark"
               width={640}
               height={564}

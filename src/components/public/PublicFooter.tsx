@@ -27,7 +27,7 @@ export function PublicFooter({
             >
               <img
                 src={PUBLIC_ASSETS.markWhite}
-                alt="Dexora Studio"
+                alt="DEXORA STUDIO logo"
                 width={640}
                 height={564}
                 loading="lazy"

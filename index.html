@@ -3,33 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DEXORA STUDIO | Creative Digital Agency — Web Design, 3D &amp; AI Automation</title>
+    <title>DEXORA STUDIO — Web Design, 3D &amp; AI Automation Agency</title>
     <meta
       name="description"
-      content="DEXORA STUDIO is a creative digital agency crafting expressive websites, 3D web experiences, branding, UI/UX design, e-commerce, SEO, and AI automation."
+      content="DEXORA STUDIO builds custom websites, 3D web experiences, UI/UX, branding, e-commerce, social marketing, UGC ads, SEO, motion graphics, and AI automation."
     />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="DEXORA STUDIO" />
     <meta
       property="og:title"
-      content="DEXORA STUDIO | We Make Digital Dreams Real"
+      content="DEXORA STUDIO — Web Design, 3D &amp; AI Automation Agency"
     />
     <meta
       property="og:description"
-      content="Creative thinking. Extraordinary design. Digital experiences without limits for startups, entrepreneurs, and international brands."
+      content="DEXORA STUDIO builds custom websites, 3D web experiences, UI/UX, branding, e-commerce, social marketing, UGC ads, SEO, motion graphics, and AI automation."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DEXORA STUDIO" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://dexorastudio.xyz/" />
     <meta property="og:image" content="https://dexorastudio.xyz/android-chrome-512x512.png" />
+    <meta property="og:image:alt" content="DEXORA STUDIO interlocking DS monogram logo" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="DEXORA STUDIO | Creative Digital Agency"
+      content="DEXORA STUDIO — Web Design, 3D &amp; AI Automation Agency"
     />
     <meta
       name="twitter:description"
-      content="Web Design, Web Development, 3D Websites, Branding, UI/UX, E-commerce, SEO & AI Automation."
+      content="DEXORA STUDIO builds custom websites, 3D web experiences, UI/UX, branding, e-commerce, social marketing, UGC ads, SEO, motion graphics, and AI automation."
     />
     <meta name="twitter:image" content="https://dexorastudio.xyz/android-chrome-512x512.png" />
+    <meta name="twitter:image:alt" content="DEXORA STUDIO interlocking DS monogram logo" />
     <meta name="theme-color" content="#08080a" />
     <link rel="canonical" href="https://dexorastudio.xyz/" />
     <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
@@ -53,26 +58,95 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "DEXORA STUDIO",
-        "url": "https://dexorastudio.xyz",
-        "logo": "https://dexorastudio.xyz/android-chrome-512x512.png",
-        "description": "Creative Digital Agency specializing in Web Design, Web Development, 3D Websites, Branding & Logo Design, UI/UX Design, E-commerce Websites, Graphic Design, SEO & Digital Marketing, and AI Automation.",
-        "email": "hello@dexorastudio.xyz",
-        "telephone": "+923111076063",
-        "address": {
-          "@type": "PostalAddress",
-          "addressCountry": "PK"
-        },
-        "sameAs": [
-          "https://www.instagram.com/studiodexora/",
-          "https://wa.me/923111076063"
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://dexorastudio.xyz/#organization",
+            "name": "DEXORA STUDIO",
+            "url": "https://dexorastudio.xyz",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://dexorastudio.xyz/android-chrome-512x512.png",
+              "width": 512,
+              "height": 512
+            },
+            "email": "hello@dexorastudio.xyz",
+            "telephone": "+923111076063",
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "PK"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer service",
+              "email": "hello@dexorastudio.xyz",
+              "telephone": "+923111076063",
+              "availableLanguage": ["en"]
+            },
+            "sameAs": [
+              "https://www.instagram.com/studiodexora/",
+              "https://wa.me/923111076063"
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Digital Agency Services",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Design & Development" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "3D Website Design" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "UI/UX Design" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Branding & Logo Design" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "E-commerce Development" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Graphic Design" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Social Media Marketing" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "UGC Ads" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SEO" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Motion Graphics" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Automation" } }
+              ]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://dexorastudio.xyz/#website",
+            "url": "https://dexorastudio.xyz/",
+            "name": "DEXORA STUDIO",
+            "description": "Creative digital agency specializing in Web Design & Development, 3D Website Design, UI/UX Design, Branding & Logo Design, E-commerce Development, Graphic Design, Social Media Marketing, UGC Ads, SEO, Motion Graphics, and AI Automation.",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://dexorastudio.xyz/#organization"
+            }
+          }
         ]
       }
     </script>
   </head>
   <body class="antialiased">
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:760px;margin:0 auto;padding:40px 24px;font-family:system-ui,sans-serif;line-height:1.6;color:#08080a;">
+        <h1>DEXORA STUDIO — Creative Digital Agency</h1>
+        <p>We turn bold ideas into digital worlds people remember. Expressive design, tactile 3D motion, and full-stack craft for startups, entrepreneurs, and international brands.</p>
+        <h2>Services</h2>
+        <ul>
+          <li>Web Design &amp; Development</li>
+          <li>3D Website Design</li>
+          <li>UI/UX Design</li>
+          <li>Branding &amp; Logo Design</li>
+          <li>E-commerce Development</li>
+          <li>Graphic Design</li>
+          <li>Social Media Marketing</li>
+          <li>UGC Ads</li>
+          <li>SEO</li>
+          <li>Motion Graphics</li>
+          <li>AI Automation</li>
+        </ul>
+        <h2>Explore</h2>
+        <p><a href="/projects">View Selected Projects</a></p>
+        <h2>Contact</h2>
+        <p>Email: <a href="mailto:hello@dexorastudio.xyz">hello@dexorastudio.xyz</a></p>
+        <p>Phone &amp; WhatsApp: <a href="tel:+923111076063">+92 311 1076063</a> (<a href="https://wa.me/923111076063">WhatsApp</a>)</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

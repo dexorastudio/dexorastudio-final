@@ -157,22 +157,81 @@ export function App() {
     };
   }, [route]);
 
-  // Keep browser title and canonical URL synced across routes
+  // Keep browser title, meta description, robots, canonical URL, and social cards synced across routes
   useEffect(() => {
-    const titles: Record<AppRoute, string> = {
-      home: 'DEXORA STUDIO | Creative Digital Agency — Web Design, 3D & AI Automation',
-      projects: 'Projects | DEXORA STUDIO — Selected Web, 3D & E-commerce Work',
-      admin: 'Admin Dashboard | DEXORA STUDIO',
-      'admin-login': 'Admin Sign In | DEXORA STUDIO',
+    const metaByRoute: Record<
+      AppRoute,
+      {
+        title: string;
+        description: string;
+        robots: string;
+        canonical: string | null;
+      }
+    > = {
+      home: {
+        title: 'DEXORA STUDIO — Web Design, 3D & AI Automation Agency',
+        description:
+          'DEXORA STUDIO builds custom websites, 3D web experiences, UI/UX, branding, e-commerce, social marketing, UGC ads, SEO, motion graphics, and AI automation.',
+        robots: 'index, follow',
+        canonical: 'https://dexorastudio.xyz/',
+      },
+      projects: {
+        title: 'Projects — DEXORA STUDIO Web, 3D & E-commerce Work',
+        description:
+          'Explore DEXORA STUDIO projects across custom web design, 3D websites, UI/UX, branding, and e-commerce storefronts built for ambitious brands.',
+        robots: 'index, follow',
+        canonical: 'https://dexorastudio.xyz/projects',
+      },
+      admin: {
+        title: 'Admin Dashboard | DEXORA STUDIO',
+        description: 'Private DEXORA STUDIO administration area.',
+        robots: 'noindex, nofollow, noarchive',
+        canonical: null,
+      },
+      'admin-login': {
+        title: 'Admin Sign In | DEXORA STUDIO',
+        description: 'Private DEXORA STUDIO administrator sign-in.',
+        robots: 'noindex, nofollow, noarchive',
+        canonical: null,
+      },
     };
-    document.title = titles[route];
+
+    const meta = metaByRoute[route];
+    document.title = meta.title;
+
+    const setMeta = (selector: string, attr: string, value: string) => {
+      let el = document.querySelector<HTMLMetaElement>(selector);
+      if (!el) {
+        el = document.createElement('meta');
+        const match = selector.match(/\[(name|property)="([^"]+)"\]/);
+        if (match) {
+          el.setAttribute(match[1], match[2]);
+        }
+        document.head.appendChild(el);
+      }
+      el.setAttribute(attr, value);
+    };
+
+    setMeta('meta[name="description"]', 'content', meta.description);
+    setMeta('meta[name="robots"]', 'content', meta.robots);
+    setMeta('meta[property="og:title"]', 'content', meta.title);
+    setMeta('meta[property="og:description"]', 'content', meta.description);
+    setMeta('meta[name="twitter:title"]', 'content', meta.title);
+    setMeta('meta[name="twitter:description"]', 'content', meta.description);
 
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (canonical) {
-      canonical.href =
-        route === 'projects'
-          ? 'https://dexorastudio.xyz/projects'
-          : 'https://dexorastudio.xyz/';
+    if (meta.canonical) {
+      setMeta('meta[property="og:url"]', 'content', meta.canonical);
+      if (canonical) {
+        canonical.href = meta.canonical;
+      } else {
+        const link = document.createElement('link');
+        link.rel = 'canonical';
+        link.href = meta.canonical;
+        document.head.appendChild(link);
+      }
+    } else if (canonical) {
+      canonical.remove();
     }
   }, [route]);
 

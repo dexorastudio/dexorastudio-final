@@ -420,7 +420,7 @@ export function PublicContact({
           <div className="contact__art" data-reveal>
             <img
               src={PUBLIC_ASSETS.mailbox}
-              alt="3D orange and blue mailbox illustration"
+              alt="3D orange and blue mailbox illustration for contacting DEXORA STUDIO"
               className="contact__mailbox"
               width={800}
               height={800}

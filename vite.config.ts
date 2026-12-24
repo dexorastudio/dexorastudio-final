@@ -158,6 +158,144 @@ export default defineConfig(() => {
           fs.mkdirSync(projectsDir, {recursive: true});
           fs.writeFileSync(path.join(projectsDir, 'index.html'), projectsHtml, 'utf8');
 
+          const aboutTitle = 'About — DEXORA STUDIO &amp; Founder Ayan Khan';
+          const aboutDescription =
+            'Meet Ayan Khan, founder of DEXORA STUDIO, a creative digital agency crafting websites, 3D web experiences, UI/UX, branding, e-commerce, and AI automation.';
+          const aboutUrl = 'https://dexorastudio.xyz/about';
+          const aboutJsonLd = JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'AboutPage',
+                '@id': `${aboutUrl}#webpage`,
+                url: aboutUrl,
+                name: 'About — DEXORA STUDIO & Founder Ayan Khan',
+                description: aboutDescription,
+                inLanguage: 'en',
+                isPartOf: { '@id': 'https://dexorastudio.xyz/#website' },
+                about: { '@id': 'https://dexorastudio.xyz/#organization' },
+                mainEntity: { '@id': 'https://dexorastudio.xyz/#founder' },
+              },
+              {
+                '@type': 'Organization',
+                '@id': 'https://dexorastudio.xyz/#organization',
+                name: 'DEXORA STUDIO',
+                url: 'https://dexorastudio.xyz',
+                logo: {
+                  '@type': 'ImageObject',
+                  url: 'https://dexorastudio.xyz/android-chrome-512x512.png',
+                  width: 512,
+                  height: 512,
+                },
+                email: 'hello@dexorastudio.xyz',
+                telephone: '+923111076063',
+                address: {
+                  '@type': 'PostalAddress',
+                  addressCountry: 'PK',
+                },
+                founder: {
+                  '@id': 'https://dexorastudio.xyz/#founder',
+                },
+                sameAs: ['https://www.instagram.com/studiodexora/'],
+              },
+              {
+                '@type': 'Person',
+                '@id': 'https://dexorastudio.xyz/#founder',
+                name: 'Ayan Khan',
+                jobTitle: 'Founder',
+                url: aboutUrl,
+                worksFor: { '@id': 'https://dexorastudio.xyz/#organization' },
+                sameAs: [
+                  'https://www.instagram.com/xo.ayno/',
+                  'https://www.linkedin.com/in/ayan-khan-374ab6451/',
+                ],
+              },
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  {
+                    '@type': 'ListItem',
+                    position: 1,
+                    name: 'Home',
+                    item: 'https://dexorastudio.xyz/',
+                  },
+                  {
+                    '@type': 'ListItem',
+                    position: 2,
+                    name: 'About',
+                    item: aboutUrl,
+                  },
+                ],
+              },
+            ],
+          });
+
+          const aboutNoscript = `<noscript>
+      <main style="max-width:760px;margin:0 auto;padding:40px 24px;font-family:system-ui,sans-serif;line-height:1.6;color:#08080a;">
+        <h1>About DEXORA STUDIO</h1>
+        <p>${aboutDescription}</p>
+        <h2>Founder: Ayan Khan</h2>
+        <p>Ayan Khan is the founder of DEXORA STUDIO. Connect with him on <a href="https://www.instagram.com/xo.ayno/">Instagram (@xo.ayno)</a> or <a href="https://www.linkedin.com/in/ayan-khan-374ab6451/">LinkedIn</a>.</p>
+        <h2>Official Agency Links</h2>
+        <p>Agency Instagram: <a href="https://www.instagram.com/studiodexora/">@studiodexora</a> · Email: <a href="mailto:hello@dexorastudio.xyz">hello@dexorastudio.xyz</a> · Phone &amp; WhatsApp: <a href="tel:+923111076063">+92 311 1076063</a></p>
+        <h2>Services</h2>
+        <ul>
+          <li>Web Design &amp; Development</li>
+          <li>3D Website Design</li>
+          <li>UI/UX Design</li>
+          <li>Branding &amp; Logo Design</li>
+          <li>E-commerce Development</li>
+          <li>Graphic Design</li>
+          <li>Social Media Marketing</li>
+          <li>UGC Ads</li>
+          <li>SEO</li>
+          <li>Motion Graphics</li>
+          <li>AI Automation</li>
+        </ul>
+        <p><a href="/">Home</a> · <a href="/projects">Selected Projects</a></p>
+      </main>
+    </noscript>`;
+
+          const aboutHtml = baseHtml
+            .replace(/<title>[\s\S]*?<\/title>/, `<title>${aboutTitle}</title>`)
+            .replace(
+              /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
+              `<meta name="description" content="${aboutDescription}" />`,
+            )
+            .replace(
+              /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/,
+              `<meta property="og:title" content="${aboutTitle}" />`,
+            )
+            .replace(
+              /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
+              `<meta property="og:description" content="${aboutDescription}" />`,
+            )
+            .replace(
+              /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/,
+              `<meta property="og:url" content="${aboutUrl}" />`,
+            )
+            .replace(
+              /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/,
+              `<meta name="twitter:title" content="${aboutTitle}" />`,
+            )
+            .replace(
+              /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/,
+              `<meta name="twitter:description" content="${aboutDescription}" />`,
+            )
+            .replace(
+              /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/,
+              `<link rel="canonical" href="${aboutUrl}" />`,
+            )
+            .replace(
+              /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+              `<script type="application/ld+json">${aboutJsonLd}</script>`,
+            )
+            .replace(/<noscript>[\s\S]*?<\/noscript>/, aboutNoscript);
+
+          const aboutDir = path.join(distDir, 'about');
+          fs.mkdirSync(aboutDir, {recursive: true});
+          fs.writeFileSync(path.join(aboutDir, 'index.html'), aboutHtml, 'utf8');
+
           const makeAdminHtml = (pageTitle: string) =>
             baseHtml
               .replace(/<title>[\s\S]*?<\/title>/, `<title>${pageTitle}</title>`)

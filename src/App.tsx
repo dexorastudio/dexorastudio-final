@@ -34,6 +34,11 @@ const ProjectsHero = lazy(() =>
     default: m.ProjectsHero,
   })),
 );
+const AboutPage = lazy(() =>
+  import('./components/public/AboutPage').then((m) => ({
+    default: m.AboutPage,
+  })),
+);
 const WorkSection = lazy(() =>
   import('./components/public/WorkSection').then((m) => ({
     default: m.WorkSection,
@@ -80,7 +85,7 @@ const AdminDashboard = lazy(() =>
   })),
 );
 
-type AppRoute = 'home' | 'projects' | 'admin' | 'admin-login';
+type AppRoute = 'home' | 'projects' | 'about' | 'admin' | 'admin-login';
 
 function parseAppRoute(pathname: string): AppRoute {
   const normalized = (pathname.replace(/\/+$/, '') || '/').toLowerCase();
@@ -88,6 +93,9 @@ function parseAppRoute(pathname: string): AppRoute {
   if (normalized === '/admin' || normalized.startsWith('/admin/')) return 'admin';
   if (normalized === '/projects' || normalized.startsWith('/projects/')) {
     return 'projects';
+  }
+  if (normalized === '/about' || normalized.startsWith('/about/')) {
+    return 'about';
   }
   return 'home';
 }
@@ -181,6 +189,13 @@ export function App() {
           'Explore DEXORA STUDIO projects across custom web design, 3D websites, UI/UX, branding, and e-commerce storefronts built for ambitious brands.',
         robots: 'index, follow',
         canonical: 'https://dexorastudio.xyz/projects',
+      },
+      about: {
+        title: 'About — DEXORA STUDIO & Founder Ayan Khan',
+        description:
+          'Meet Ayan Khan, founder of DEXORA STUDIO, a creative digital agency crafting websites, 3D web experiences, UI/UX, branding, e-commerce, and AI automation.',
+        robots: 'index, follow',
+        canonical: 'https://dexorastudio.xyz/about',
       },
       admin: {
         title: 'Admin Dashboard | DEXORA STUDIO',
@@ -293,6 +308,14 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
 
+  const navigateToAbout = useCallback(() => {
+    if (window.location.pathname !== '/about') {
+      window.history.pushState({}, '', '/about');
+    }
+    setRoute('about');
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
   const navigateToAdmin = useCallback((target: 'admin' | 'admin-login') => {
     const targetPath = target === 'admin-login' ? '/admin/login' : '/admin';
     if (window.location.pathname !== targetPath) {
@@ -346,9 +369,16 @@ export function App() {
       </Suspense>
 
       <SiteHeader
-        currentPage={route === 'projects' ? 'projects' : 'home'}
+        currentPage={
+          route === 'projects'
+            ? 'projects'
+            : route === 'about'
+              ? 'about'
+              : 'home'
+        }
         onNavigateHome={navigateToHome}
         onNavigateProjects={() => navigateToProjects('All')}
+        onNavigateAbout={navigateToAbout}
       />
 
       <main id="main-content">
@@ -363,6 +393,14 @@ export function App() {
               initialCategory={initialCategory}
               onStartSimilar={handleStartSimilar}
               onStartProject={() => navigateToHome('contact')}
+            />
+            <CtaBand onStartProject={() => navigateToHome('contact')} />
+          </Suspense>
+        ) : route === 'about' ? (
+          <Suspense fallback={null}>
+            <AboutPage
+              onNavigateHome={navigateToHome}
+              onNavigateProjects={() => navigateToProjects('All')}
             />
             <CtaBand onStartProject={() => navigateToHome('contact')} />
           </Suspense>
@@ -391,6 +429,7 @@ export function App() {
         <PublicFooter
           onNavigateHome={navigateToHome}
           onNavigateProjects={() => navigateToProjects('All')}
+          onNavigateAbout={navigateToAbout}
         />
       </Suspense>
     </div>

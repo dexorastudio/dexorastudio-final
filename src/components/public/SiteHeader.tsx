@@ -4,15 +4,17 @@ import { AGENCY_CONFIG } from '../../config/agency';
 import { PUBLIC_ASSETS } from '../../config/publicSite';
 
 interface SiteHeaderProps {
-  currentPage: 'home' | 'projects';
+  currentPage: 'home' | 'projects' | 'about';
   onNavigateHome: (sectionId?: string) => void;
   onNavigateProjects: () => void;
+  onNavigateAbout: () => void;
 }
 
 export function SiteHeader({
   currentPage,
   onNavigateHome,
   onNavigateProjects,
+  onNavigateAbout,
 }: SiteHeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [tone, setTone] = useState<'light' | 'dark'>('light');
@@ -122,6 +124,16 @@ export function SiteHeader({
             Projects
           </a>
           <a
+            href="/about"
+            aria-current={currentPage === 'about' ? 'page' : undefined}
+            onClick={(e) => {
+              e.preventDefault();
+              handleLink(onNavigateAbout);
+            }}
+          >
+            About
+          </a>
+          <a
             href="/#services"
             onClick={(e) => {
               e.preventDefault();
@@ -192,13 +204,24 @@ export function SiteHeader({
               Projects
             </a>
             <a
+              href="/about"
+              aria-current={currentPage === 'about' ? 'page' : undefined}
+              onClick={(e) => {
+                e.preventDefault();
+                handleLink(onNavigateAbout);
+              }}
+            >
+              <span>02</span>
+              About
+            </a>
+            <a
               href="/#services"
               onClick={(e) => {
                 e.preventDefault();
                 handleLink(() => onNavigateHome('services'));
               }}
             >
-              <span>02</span>
+              <span>03</span>
               Services
             </a>
             <a
@@ -208,7 +231,7 @@ export function SiteHeader({
                 handleLink(() => onNavigateHome('faq'));
               }}
             >
-              <span>03</span>
+              <span>04</span>
               FAQ
             </a>
             <a
@@ -218,7 +241,7 @@ export function SiteHeader({
                 handleLink(() => onNavigateHome('contact'));
               }}
             >
-              <span>04</span>
+              <span>05</span>
               Contact
             </a>
           </nav>

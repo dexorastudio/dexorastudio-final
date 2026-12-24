@@ -4,11 +4,13 @@ import { PUBLIC_ASSETS } from '../../config/publicSite';
 interface PublicFooterProps {
   onNavigateHome: (sectionId?: string) => void;
   onNavigateProjects: () => void;
+  onNavigateAbout: () => void;
 }
 
 export function PublicFooter({
   onNavigateHome,
   onNavigateProjects,
+  onNavigateAbout,
 }: PublicFooterProps) {
   const year = new Date().getFullYear();
 
@@ -71,6 +73,17 @@ export function PublicFooter({
                     }}
                   >
                     Projects
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/about"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateAbout();
+                    }}
+                  >
+                    About
                   </a>
                 </li>
                 <li>

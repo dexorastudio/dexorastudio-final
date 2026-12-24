@@ -83,6 +83,13 @@ export const AGENCY_CONFIG = {
     'https://wa.me/923111076063?text=Hello%20Dexora%20Studio!%20I%20would%20like%20to%20discuss%20a%20project.',
   instagramHandle: '@studiodexora',
   instagramUrl: 'https://www.instagram.com/studiodexora/',
+  founder: {
+    name: 'Ayan Khan',
+    role: 'Founder',
+    instagramHandle: '@xo.ayno',
+    instagramUrl: 'https://www.instagram.com/xo.ayno/',
+    linkedinUrl: 'https://www.linkedin.com/in/ayan-khan-374ab6451/',
+  },
   targetAudience:
     'Startups, entrepreneurs, businesses, personal brands, and international clients.',
 };

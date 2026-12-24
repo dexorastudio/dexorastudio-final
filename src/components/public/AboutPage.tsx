@@ -46,7 +46,7 @@ export function AboutPage({
 
             <div className="projects-hero__sticker about-hero__sticker" aria-hidden="true">
               <img
-                src={PUBLIC_ASSETS.markWhite}
+                src={PUBLIC_ASSETS.markBlack}
                 alt=""
                 width={640}
                 height={564}

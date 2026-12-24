@@ -753,9 +753,9 @@
 
 .mark {
   width: 100%;
-  aspect-ratio: 900 / 793;
-  -webkit-mask: url('/assets/aistudio/dexora-mark-white_998d450b.webp') center / contain no-repeat;
-  mask: url('/assets/aistudio/dexora-mark-white_998d450b.webp') center / contain no-repeat;
+  aspect-ratio: 410 / 368;
+  -webkit-mask: url('/assets/dexora-ds-dark-cutout.png') center / contain no-repeat;
+  mask: url('/assets/dexora-ds-dark-cutout.png') center / contain no-repeat;
 }
 
 .mark--pixel {

@@ -25,11 +25,11 @@ export interface ShowcaseProject {
 }
 
 export const PUBLIC_ASSETS = {
-  markWhite: '/assets/aistudio/dexora-mark-white_998d450b.webp',
-  markBlack: '/assets/aistudio/dexora-mark-black_2048afbd.webp',
-  logoDark: '/assets/aistudio/logo-source-dark_82a46acd.png',
-  logoLight: '/assets/aistudio/logo-source-light_df75045a.png',
-  icon: '/favicon-32x32.png',
+  markWhite: '/assets/dexora-ds-dark-cutout.png',
+  markBlack: '/assets/dexora-ds-light-cutout.png',
+  logoDark: '/assets/dexora-ds-dark-cutout.png',
+  logoLight: '/assets/dexora-ds-light-cutout.png',
+  icon: '/favicon-48x48.png',
   mailbox: '/assets/aistudio/mailbox_d81e3d55.webp',
 } as const;
 
